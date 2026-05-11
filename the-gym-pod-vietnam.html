@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="description" content="The Gym Pod Vietnam, a Solaya Collective venture with Immortals Pte. Ltd. Bringing on-demand 24/7 fitness pods to one of Asia's fastest-growing cities.">
+<title>The Gym Pod Vietnam · A Solaya Collective venture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     SOLAYA COLLECTIVE · TGPV SUB-PAGE
+     Honey & Horizon palette
+     Liquid glass system
+     ============================================ */
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --daylight: #FBF7F0;
+    --charcoal: #1A1814;
+    --honey: #E5A04D;
+    --horizon: #7BA8C4;
+    --apricot: #D88766;
+    --muted: #5F5E5A;
+    --soft: #B4B2A9;
+    --soft-honey: #B85C38;
+
+    --maxw: 1200px;
+    --pad-x: clamp(20px, 4vw, 48px);
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--daylight);
+    color: var(--charcoal);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection { background: var(--honey); color: var(--charcoal); }
+
+  /* ============================================
+     ANIMATED GRADIENT MESH (background of page)
+     ============================================ */
+  .mesh-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+    background: var(--daylight);
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    will-change: transform;
+  }
+  .b1 { width: 720px; height: 720px; background: var(--honey); top: -200px; left: -150px; opacity: 0.6; animation: drift1 26s ease-in-out infinite; }
+  .b2 { width: 820px; height: 820px; background: var(--horizon); top: 30%; right: -250px; opacity: 0.55; animation: drift2 32s ease-in-out infinite; }
+  .b3 { width: 580px; height: 580px; background: var(--apricot); top: 60%; left: 20%; opacity: 0.5; animation: drift3 24s ease-in-out infinite; }
+  .b4 { width: 480px; height: 480px; background: var(--honey); top: 100%; right: 30%; opacity: 0.45; animation: drift1 30s ease-in-out infinite reverse; }
+  .b5 { width: 640px; height: 640px; background: var(--horizon); top: 150%; left: -100px; opacity: 0.4; animation: drift2 28s ease-in-out infinite; }
+
+  @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(60px,-80px) scale(1.08); } 66% { transform: translate(-40px,50px) scale(0.95); } }
+  @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(-70px,-60px) scale(1.12); } }
+  @keyframes drift3 { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(50px,-40px) scale(1.15); } }
+
+  /* SVG noise grain overlay */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.04;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============================================
+     LIQUID GLASS · base classes
+     ============================================ */
+  .glass {
+    position: relative;
+    backdrop-filter: blur(18px) saturate(200%) brightness(1.08);
+    -webkit-backdrop-filter: blur(18px) saturate(200%) brightness(1.08);
+    background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.32) 100%);
+    border: 0.5px solid rgba(255,255,255,0.7);
+    border-radius: 20px;
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.9) inset,
+      0 -1px 0 0 rgba(255,255,255,0.3) inset,
+      0 14px 50px -10px rgba(26,24,20,0.18),
+      0 6px 20px -6px rgba(229,160,77,0.15);
+    overflow: hidden;
+  }
+  .glass::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 60%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.7;
+  }
+
+  .glass-pebble {
+    position: relative;
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    background: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.25) 100%);
+    border: 0.5px solid rgba(255,255,255,0.6);
+    border-radius: 14px;
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.8) inset,
+      0 4px 16px -4px rgba(26,24,20,0.1);
+  }
+
+  /* Interactive cards with hover lift + light tracking */
+  .glass-card {
+    cursor: default;
+    transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), background 0.4s ease;
+    transform-style: preserve-3d;
+  }
+  .glass-card:hover {
+    transform: translateY(-6px) scale(1.005);
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.95) inset,
+      0 -1px 0 0 rgba(255,255,255,0.4) inset,
+      0 24px 70px -10px rgba(26,24,20,0.25),
+      0 12px 30px -6px rgba(229,160,77,0.25);
+  }
+
+  /* ============================================
+     NAV
+     ============================================ */
+  .nav-wrap {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 26px var(--pad-x);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    pointer-events: none;
+    transition: padding 0.4s var(--ease-out);
+    gap: 24px;
+  }
+  .nav-wrap.scrolled { padding-top: 16px; padding-bottom: 16px; }
+
+  .nav-logo {
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: transform 0.4s var(--ease-out), opacity 0.3s;
+  }
+  .nav-wrap.scrolled .nav-logo {
+    transform: scale(0.88);
+    transform-origin: left center;
+  }
+  .nav-logo-img {
+    height: 56px;
+    width: auto;
+    display: block;
+    transition: opacity 0.2s;
+  }
+  .nav-logo:hover .nav-logo-img { opacity: 0.75; }
+
+  .nav {
+    pointer-events: auto;
+    backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
+    -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.05);
+    background: rgba(255,255,255,0.55);
+    border: 0.5px solid rgba(255,255,255,0.7);
+    border-radius: 999px;
+    padding: 9px 9px 9px 24px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.95) inset,
+      0 8px 32px rgba(26,24,20,0.08),
+      0 2px 8px rgba(26,24,20,0.05);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    margin-left: auto;
+    margin-right: 8px;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--charcoal); }
+
+  .nav-lang {
+    position: relative;
+    z-index: 2;
+    font-size: 11px;
+    color: var(--muted);
+    margin-right: 8px;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    background: none;
+    border: none;
+    font-family: inherit;
+    padding: 4px 8px;
+    transition: color 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-lang:hover { color: var(--charcoal); }
+  .nav-lang span { white-space: nowrap; }
+  .nav-lang .active { color: var(--charcoal); font-weight: 500; }
+
+  .nav-cta {
+    position: relative;
+    z-index: 2;
+    background: var(--charcoal);
+    color: var(--daylight);
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, background 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .nav-cta:hover {
+    background: #2a2620;
+    transform: translateY(-1px);
+  }
+
+  .nav-toggle { display: none; }
+
+  /* ============================================
+     SECTION SHELL
+     ============================================ */
+  section {
+    position: relative;
+    padding: clamp(80px, 12vh, 140px) var(--pad-x);
+  }
+  .container { max-width: var(--maxw); margin: 0 auto; position: relative; }
+
+  .eyebrow {
+    font-size: 11px;
+    color: var(--charcoal);
+    letter-spacing: 0.22em;
+    font-weight: 500;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .eyebrow .dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--honey);
+    margin: 0 10px 2px;
+    vertical-align: middle;
+  }
+
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 400; letter-spacing: -0.02em; line-height: 1.06; }
+  h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; }
+
+  /* ============================================
+     BACK LINK (top of hero)
+     ============================================ */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    transition: color 0.2s, gap 0.25s;
+    position: relative;
+    z-index: 2;
+  }
+  .back-link:hover { color: var(--charcoal); gap: 12px; }
+  .back-link .arrow-back { display: inline-block; transition: transform 0.25s; }
+  .back-link:hover .arrow-back { transform: translateX(-3px); }
+
+  /* ============================================
+     HERO
+     ============================================ */
+  .hero {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 160px;
+    padding-bottom: 100px;
+  }
+
+  .hero h1 {
+    font-size: clamp(44px, 7.5vw, 96px);
+    max-width: 940px;
+    margin-bottom: 28px;
+    color: var(--charcoal);
+  }
+
+  .hero-sub {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 600px;
+    margin-bottom: 42px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary, .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--charcoal);
+    color: var(--daylight);
+    box-shadow: 0 4px 20px rgba(26,24,20,0.15);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(26,24,20,0.22);
+  }
+  .btn-secondary {
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    background: rgba(255,255,255,0.55);
+    border: 0.5px solid rgba(26,24,20,0.12);
+    color: var(--charcoal);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.75);
+    transform: translateY(-2px);
+  }
+  .arrow { display: inline-block; transition: transform 0.25s; }
+  .btn-primary:hover .arrow, .btn-secondary:hover .arrow { transform: translateX(4px); }
+
+  /* Hero meta strip */
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 0.5px solid rgba(26,24,20,0.1);
+    max-width: 720px;
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .hero-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .hero-meta-value {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    color: var(--charcoal);
+  }
+
+  /* ============================================
+     STORY (Approach-style)
+     ============================================ */
+  .story .container { max-width: 920px; }
+  .story h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    margin-bottom: 28px;
+  }
+  .story-card {
+    padding: clamp(32px, 5vw, 56px);
+    margin-top: 12px;
+  }
+  .story-card p {
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.55;
+    color: #2a2620;
+    margin-bottom: 22px;
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+  }
+  .story-card p:last-child {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 1.8vw, 26px);
+    font-style: italic;
+    color: var(--soft-honey);
+    margin-bottom: 0;
+    margin-top: 28px;
+  }
+
+  /* ============================================
+     MODEL (3-card pattern, Partner-style)
+     ============================================ */
+  .model h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+  .model-intro {
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 56px;
+    line-height: 1.6;
+  }
+  .model-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .model-card {
+    padding: 32px 28px;
+  }
+  .model-card-num {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--soft-honey);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+  }
+  .model-card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .model-card-body {
+    font-size: 14px;
+    color: #3a3833;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================
+     POD 1 FEATURE (Ventures-style)
+     ============================================ */
+  .pod h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    max-width: 740px;
+    margin-bottom: 20px;
+  }
+  .pod-intro {
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 48px;
+  }
+  .feature-card {
+    padding: clamp(32px, 5vw, 48px);
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .feature-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--soft-honey);
+    font-weight: 500;
+    margin-bottom: 14px;
+    position: relative;
+    z-index: 2;
+  }
+  .feature-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 2;
+  }
+  .feature-body {
+    font-size: 15px;
+    color: #3a3833;
+    line-height: 1.65;
+    margin-bottom: 24px;
+    max-width: 560px;
+    position: relative;
+    z-index: 2;
+  }
+  .feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--charcoal);
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    z-index: 2;
+    transition: gap 0.25s;
+  }
+  .feature-link:hover { gap: 12px; }
+
+  .stat-stack { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 2; }
+  .stat {
+    padding: 16px 18px;
+    transition: transform 0.3s var(--ease-out);
+  }
+  .stat:hover { transform: translateX(3px); }
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ============================================
+     ROADMAP (timeline-style)
+     ============================================ */
+  .roadmap h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+  .roadmap-intro {
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 56px;
+    line-height: 1.6;
+  }
+  .roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .roadmap-card {
+    padding: 32px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .roadmap-year {
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--soft-honey);
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 2;
+  }
+  .roadmap-num {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    position: relative;
+    z-index: 2;
+  }
+  .roadmap-num em {
+    font-style: italic;
+    font-weight: 300;
+    font-size: 0.5em;
+    color: var(--muted);
+    margin-left: 6px;
+    letter-spacing: 0;
+  }
+  .roadmap-label {
+    font-size: 13px;
+    color: #3a3833;
+    line-height: 1.55;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ============================================
+     PRESS (logos / coverage)
+     ============================================ */
+  .press h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+  .press-intro {
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .press-card {
+    padding: 26px 28px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .press-source {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--soft-honey);
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+  }
+  .press-headline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.3;
+    position: relative;
+    z-index: 2;
+  }
+  .press-highlight {
+    font-size: 13px;
+    color: #3a3833;
+    line-height: 1.55;
+    position: relative;
+    z-index: 2;
+    margin-top: 4px;
+  }
+  .press-highlight em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--soft-honey);
+    font-weight: 400;
+  }
+  .press-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 0.5px solid rgba(26,24,20,0.08);
+    font-size: 12px;
+    color: var(--muted);
+    position: relative;
+    z-index: 2;
+  }
+  .press-meta .arrow { transition: transform 0.25s; }
+  .press-card:hover .press-meta .arrow { transform: translateX(4px); }
+
+  /* ============================================
+     REVIEWS (Google reviews showcase)
+     ============================================ */
+  .reviews h2 {
+    font-size: clamp(36px, 5vw, 60px);
+    max-width: 760px;
+    margin-bottom: 20px;
+  }
+  .reviews-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .reviews-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--charcoal);
+  }
+  .reviews-stars-svg {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .reviews-stars-svg svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--honey);
+  }
+  .reviews-count {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .reviews-google-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.5);
+    border: 0.5px solid rgba(26,24,20,0.08);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: color 0.2s, background 0.2s;
+  }
+  .reviews-google-badge:hover {
+    color: var(--charcoal);
+    background: rgba(255,255,255,0.8);
+  }
+  .reviews-google-badge .arrow { font-size: 11px; transition: transform 0.2s; }
+  .reviews-google-badge:hover .arrow { transform: translateX(3px); }
+  .reviews-intro {
+    font-size: clamp(15px, 1.3vw, 18px);
+    color: var(--muted);
+    max-width: 640px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .review-card {
+    padding: 28px 28px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+  }
+  .review-stars {
+    display: inline-flex;
+    gap: 2px;
+    position: relative;
+    z-index: 2;
+  }
+  .review-stars svg {
+    width: 14px;
+    height: 14px;
+    fill: var(--honey);
+  }
+  .review-text {
+    font-size: 14.5px;
+    color: #2a2620;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+    flex: 1;
+  }
+  .review-text em {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    color: var(--soft-honey);
+    font-weight: 400;
+  }
+  .review-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 0.5px solid rgba(26,24,20,0.08);
+    position: relative;
+    z-index: 2;
+  }
+  .review-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--honey), var(--apricot));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 14px;
+    color: var(--daylight);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+  .review-avatar.h2 { background: linear-gradient(135deg, var(--horizon), var(--honey)); }
+  .review-avatar.h3 { background: linear-gradient(135deg, var(--apricot), var(--horizon)); }
+  .review-avatar.h4 { background: linear-gradient(135deg, var(--honey), var(--horizon)); }
+  .review-avatar.h5 { background: linear-gradient(135deg, var(--horizon), var(--apricot)); }
+  .review-avatar.h6 { background: linear-gradient(135deg, var(--apricot), var(--honey)); }
+  .review-author {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .review-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .review-date {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .review-translated {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+
+  /* ============================================
+     CTA (close)
+     ============================================ */
+  .cta .container { max-width: 880px; }
+  .cta h2 {
+    font-size: clamp(40px, 6vw, 76px);
+    margin-bottom: 24px;
+  }
+  .cta-sub {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+  .cta-card {
+    padding: clamp(36px, 5vw, 56px);
+    text-align: center;
+  }
+  .cta-card-inner { position: relative; z-index: 2; }
+  .cta-prompt {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+  }
+  .cta-meta {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 24px;
+    line-height: 1.8;
+  }
+  .cta-meta a {
+    color: var(--charcoal);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 0.5px solid rgba(26,24,20,0.2);
+    transition: border-color 0.2s;
+  }
+  .cta-meta a:hover { border-color: var(--charcoal); }
+  .cta-locations {
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  footer {
+    padding: 60px var(--pad-x) 40px;
+    border-top: 0.5px solid rgba(26,24,20,0.08);
+    background: rgba(251, 247, 240, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+  }
+  .footer-grid {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 36px;
+  }
+  .footer-brand-h {
+    margin-bottom: 14px;
+  }
+  .footer-logo-img {
+    height: 52px;
+    width: auto;
+    display: block;
+  }
+  .footer-brand h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+  }
+  .footer-tag {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+  .footer-col-title {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    font-weight: 500;
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .footer-col a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--charcoal); }
+
+  .footer-bottom {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-top: 28px;
+    border-top: 0.5px solid rgba(26,24,20,0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* ============================================
+     SCROLL REVEAL
+     ============================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-d1 { transition-delay: 0.1s; }
+  .reveal-d2 { transition-delay: 0.2s; }
+  .reveal-d3 { transition-delay: 0.3s; }
+  .reveal-d4 { transition-delay: 0.4s; }
+
+  .hero .reveal { animation: heroFadeUp 1.4s var(--ease-out) forwards; opacity: 0; }
+  .hero .reveal-d1 { animation-delay: 0.3s; }
+  .hero .reveal-d2 { animation-delay: 0.5s; }
+  .hero .reveal-d3 { animation-delay: 0.7s; }
+  .hero .reveal-d4 { animation-delay: 0.9s; }
+  .hero .reveal-d5 { animation-delay: 1.1s; }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 880px) {
+    .model-grid, .roadmap-grid, .press-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .feature-card { grid-template-columns: 1fr; gap: 28px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .nav-wrap { padding: 18px 20px; }
+    .nav-logo-img { height: 42px; }
+    .nav-links { display: none; }
+    .nav { padding: 8px 6px 8px 18px; gap: 14px; }
+    .nav-toggle {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+      position: relative;
+      z-index: 2;
+    }
+    .nav-toggle span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--charcoal);
+      transition: transform 0.3s;
+    }
+    .hero { padding-top: 130px; }
+    .hero-meta { gap: 18px; }
+  }
+
+  @media (max-width: 480px) {
+    .nav-cta { padding: 9px 14px; font-size: 12px; }
+    .nav-logo-img { height: 36px; }
+    .hero { padding-top: 110px; }
+  }
+
+  /* Mobile menu */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    background: rgba(251, 247, 240, 0.85);
+    padding: 100px var(--pad-x) 40px;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    color: var(--charcoal);
+    text-decoration: none;
+    border-bottom: 0.5px solid rgba(26,24,20,0.1);
+    padding-bottom: 16px;
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .blob { animation: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    .hero .reveal { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Animated mesh background -->
+<div class="mesh-bg" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <div class="blob b5"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<div class="nav-wrap" id="navWrap">
+  <a href="index.html" class="nav-logo" aria-label="Solaya Collective home"><img src="data:image/png;base64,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" alt="Solaya Collective" class="nav-logo-img" /></a>
+  <nav class="nav">
+    <div class="nav-links">
+      <a href="index.html#approach" data-en="Approach" data-vi="Cách tiếp cận">Approach</a>
+      <a href="index.html#partner" data-en="Partner" data-vi="Hợp tác">Partner</a>
+      <a href="index.html#ventures" data-en="Ventures" data-vi="Dự án">Ventures</a>
+      <a href="index.html#collective" data-en="Collective" data-vi="Đội ngũ">Collective</a>
+    </div>
+    <button class="nav-lang" id="langToggle" aria-label="Language toggle">
+      <span class="active" id="langEn">EN</span> · <span id="langVi">VI</span>
+    </button>
+    <a href="index.html#contact" class="nav-cta" data-en="Start a conversation" data-vi="Bắt đầu trò chuyện">Start a conversation</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</div>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html#approach" data-en="Approach" data-vi="Cách tiếp cận">Approach</a>
+  <a href="index.html#partner" data-en="Partner" data-vi="Hợp tác">Partner</a>
+  <a href="index.html#ventures" data-en="Ventures" data-vi="Dự án">Ventures</a>
+  <a href="index.html#collective" data-en="Collective" data-vi="Đội ngũ">Collective</a>
+  <a href="index.html#contact" data-en="Start a conversation" data-vi="Bắt đầu trò chuyện">Start a conversation</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="container">
+    <a href="index.html#ventures" class="back-link reveal reveal-d1">
+      <span class="arrow-back">←</span>
+      <span data-en="Back to ventures" data-vi="Quay lại dự án">Back to ventures</span>
+    </a>
+    <div class="eyebrow reveal reveal-d2">
+      <span data-en="A SOLAYA VENTURE" data-vi="DỰ ÁN CỦA SOLAYA">A SOLAYA VENTURE</span><span class="dot"></span><span data-en="LIVE IN HCMC" data-vi="ĐÃ HOẠT ĐỘNG TẠI TP HCM">LIVE IN HCMC</span>
+    </div>
+    <h1 class="reveal reveal-d3">
+      <span data-en="The Gym Pod " data-vi="The Gym Pod ">The Gym Pod </span><em data-en="Vietnam." data-vi="Việt Nam.">Vietnam.</em>
+    </h1>
+    <p class="hero-sub reveal reveal-d4" data-en="On-demand 24/7 fitness pods. No memberships, no contracts, no sales floor. Book through the app, pay by the session, train in your own private gym. Now live in Ho Chi Minh City." data-vi="Phòng gym thông minh hoạt động 24/7. Không thẻ thành viên, không hợp đồng, không nhân viên bán hàng. Đặt lịch qua ứng dụng, trả tiền theo buổi, tập trong không gian riêng tư của bạn. Đã có mặt tại TP Hồ Chí Minh.">On-demand 24/7 fitness pods. No memberships, no contracts, no sales floor. Book through the app, pay by the session, train in your own private gym. Now live in Ho Chi Minh City.</p>
+    <div class="cta-row reveal reveal-d5">
+      <a href="https://thegympod.vn/" target="_blank" rel="noopener" class="btn-primary"><span data-en="Visit thegympod.vn" data-vi="Truy cập thegympod.vn">Visit thegympod.vn</span> <span class="arrow">→</span></a>
+      <a href="#pod" class="btn-secondary"><span data-en="See Pod 1" data-vi="Xem Pod 1">See Pod 1</span> <span class="arrow">→</span></a>
+    </div>
+
+    <div class="hero-meta reveal reveal-d5">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-en="Launched" data-vi="Ra mắt">Launched</span>
+        <span class="hero-meta-value" data-en="March 2026" data-vi="Tháng 3, 2026">March 2026</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-en="First city" data-vi="Thành phố đầu tiên">First city</span>
+        <span class="hero-meta-value" data-en="Ho Chi Minh City" data-vi="TP Hồ Chí Minh">Ho Chi Minh City</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label" data-en="In partnership with" data-vi="Hợp tác cùng">In partnership with</span>
+        <span class="hero-meta-value">Immortals Pte. Ltd.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="THE STORY" data-vi="CÂU CHUYỆN">THE STORY</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="A proven concept, " data-vi="Một concept đã được chứng minh, ">A proven concept, </span><em data-en="built for Vietnam." data-vi="xây dựng cho Việt Nam.">built for Vietnam.</em>
+    </h2>
+
+    <div class="glass story-card reveal reveal-d2">
+      <p data-en="The Gym Pod started in Singapore in 2018 as a private, app-controlled fitness pod you could book by the half hour. No membership, no minimum commitment, just a clean private space and the equipment you need. Today the model has reached more than 300,000 users globally, with over 100 pods running across Singapore, Indonesia, and the United States." data-vi="The Gym Pod ra đời tại Singapore năm 2018 với mô hình phòng tập riêng tư, điều khiển qua ứng dụng và đặt lịch theo từng 30 phút. Không thẻ thành viên, không cam kết tối thiểu, chỉ một không gian riêng sạch sẽ với đầy đủ thiết bị bạn cần. Đến nay, mô hình đã phục vụ hơn 300.000 người dùng toàn cầu với hơn 100 pod hoạt động tại Singapore, Indonesia và Hoa Kỳ.">The Gym Pod started in Singapore in 2018 as a private, app-controlled fitness pod you could book by the half hour. No membership, no minimum commitment, just a clean private space and the equipment you need. Today the model has reached more than 300,000 users globally, with over 100 pods running across Singapore, Indonesia, and the United States.</p>
+      <p data-en="Vietnam is country number four. Solaya Collective is partnering with Immortals Pte. Ltd., the team behind The Gym Pod, to bring the concept to one of Asia's fastest-growing fitness markets. We handle the on-the-ground build: site selection, pilot operations, legal structure, and local marketing. Immortals brings the operating playbook, the technology, and a decade of pod-by-pod learning." data-vi="Việt Nam là quốc gia thứ tư. Solaya Collective hợp tác cùng Immortals Pte. Ltd., đội ngũ đứng sau The Gym Pod, để đưa concept này đến một trong những thị trường fitness phát triển nhanh nhất châu Á. Chúng tôi đảm nhận phần xây dựng tại địa phương: chọn địa điểm, vận hành thí điểm, cấu trúc pháp lý và marketing nội địa. Immortals mang đến playbook vận hành, công nghệ và gần một thập kỷ kinh nghiệm xây dựng từng pod một.">Vietnam is country number four. Solaya Collective is partnering with Immortals Pte. Ltd., the team behind The Gym Pod, to bring the concept to one of Asia's fastest-growing fitness markets. We handle the on-the-ground build: site selection, pilot operations, legal structure, and local marketing. Immortals brings the operating playbook, the technology, and a decade of pod-by-pod learning.</p>
+      <p data-en="Vietnam's fitness market is projected to reach USD 3.78 billion by 2030. We think there's a better way to grow with it." data-vi="Thị trường fitness Việt Nam dự kiến đạt 3,78 tỉ USD vào năm 2030. Chúng tôi tin có một cách tốt hơn để phát triển cùng thị trường này.">Vietnam's fitness market is projected to reach USD 3.78 billion by 2030. We think there's a better way to grow with it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section class="model" id="model">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="THE MODEL" data-vi="MÔ HÌNH">THE MODEL</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="A different way to " data-vi="Một cách khác để ">A different way to </span><em data-en="train." data-vi="tập luyện.">train.</em>
+    </h2>
+    <p class="model-intro reveal reveal-d2" data-en="Traditional gyms sell access. We sell time. Each Pod is a private, fully-equipped space you book by the session through the app. Walk in, train, walk out. The whole experience is built around three things." data-vi="Các phòng tập truyền thống bán quyền truy cập. Chúng tôi bán thời gian. Mỗi Pod là một không gian riêng tư, trang bị đầy đủ, bạn đặt theo từng buổi qua ứng dụng. Bước vào, tập luyện, bước ra. Toàn bộ trải nghiệm xoay quanh ba điều.">Traditional gyms sell access. We sell time. Each Pod is a private, fully-equipped space you book by the session through the app. Walk in, train, walk out. The whole experience is built around three things.</p>
+
+    <div class="model-grid">
+      <div class="glass glass-card model-card reveal reveal-d1">
+        <div class="model-card-num">01 / Privacy</div>
+        <div class="model-card-title" data-en="Yours alone." data-vi="Hoàn toàn riêng tư.">Yours alone.</div>
+        <div class="model-card-body" data-en="No crowded floors, no waiting for equipment, no one watching. Each Pod is a private space that's yours for the booking. Train how you want, with who you want, on your own time." data-vi="Không sàn tập đông đúc, không phải chờ thiết bị, không ai theo dõi. Mỗi Pod là không gian riêng dành trọn cho lượt đặt của bạn. Tập theo cách bạn muốn, cùng những người bạn chọn, trong thời gian của bạn.">No crowded floors, no waiting for equipment, no one watching. Each Pod is a private space that's yours for the booking. Train how you want, with who you want, on your own time.</div>
+      </div>
+      <div class="glass glass-card model-card reveal reveal-d2">
+        <div class="model-card-num">02 / Pay-per-use</div>
+        <div class="model-card-title" data-en="By the session." data-vi="Theo từng buổi.">By the session.</div>
+        <div class="model-card-body" data-en="No membership cards. No annual contracts. No sales team selling you packages you'll never finish. Just transparent pricing, paid through the app, for the time you actually use. From around 50,000 VND per hour when you train with two friends." data-vi="Không thẻ thành viên. Không hợp đồng năm. Không đội ngũ bán hàng chèo kéo các gói bạn không bao giờ dùng hết. Chỉ giá minh bạch, thanh toán qua ứng dụng, cho thời gian bạn thực sự sử dụng. Chỉ từ 50.000 VNĐ mỗi giờ khi tập cùng hai người bạn.">No membership cards. No annual contracts. No sales team selling you packages you'll never finish. Just transparent pricing, paid through the app, for the time you actually use. From around 50,000 VND per hour when you train with two friends.</div>
+      </div>
+      <div class="glass glass-card model-card reveal reveal-d3">
+        <div class="model-card-num">03 / 24/7 Access</div>
+        <div class="model-card-title" data-en="Always open." data-vi="Luôn mở cửa.">Always open.</div>
+        <div class="model-card-body" data-en="Pods open daily, with select locations running around the clock. No staff at the door, no opening hours to plan around. The app unlocks the Pod at your booking time and locks it back when you're done. Train at six in the morning or midnight if that's when life lets you." data-vi="Pod mở cửa hàng ngày, một số địa điểm hoạt động 24/7. Không nhân viên ở cửa, không cần lo lịch giờ mở. Ứng dụng mở khóa Pod đúng giờ bạn đặt và khóa lại khi bạn xong. Tập lúc sáu giờ sáng hay nửa đêm, tùy vào nhịp sống của bạn.">Pods open daily, with select locations running around the clock. No staff at the door, no opening hours to plan around. The app unlocks the Pod at your booking time and locks it back when you're done. Train at six in the morning or midnight if that's when life lets you.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POD 1 FEATURE -->
+<section class="pod" id="pod">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="THE FIRST POD" data-vi="POD ĐẦU TIÊN">THE FIRST POD</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="Now live " data-vi="Đã hoạt động ">Now live </span><em data-en="in District 7." data-vi="tại Quận 7.">in District 7.</em>
+    </h2>
+    <p class="pod-intro reveal reveal-d2" data-en="Pod 1 opened in March 2026 at the ParTee golf course in Nha Be, on the southern edge of Ho Chi Minh City. Early traffic is running near 47% utilisation with zero paid advertising. The proof of concept is working." data-vi="Pod đầu tiên ra mắt tháng 3 năm 2026 tại sân golf ParTee, Nhà Bè, ở rìa phía nam TP Hồ Chí Minh. Tỉ lệ sử dụng giai đoạn đầu đạt gần 47% mà không cần quảng cáo trả phí. Mô hình đã chứng minh được sức hút.">Pod 1 opened in March 2026 at the ParTee golf course in Nha Be, on the southern edge of Ho Chi Minh City. Early traffic is running near 47% utilisation with zero paid advertising. The proof of concept is working.</p>
+
+    <div class="glass glass-card feature-card reveal reveal-d1">
+      <div>
+        <div class="feature-eyebrow" data-en="POD 01 · LIVE" data-vi="POD 01 · ĐÃ HOẠT ĐỘNG">POD 01 · LIVE</div>
+        <div class="feature-title" data-en="The Gym Pod @ ParTee" data-vi="The Gym Pod @ ParTee">The Gym Pod @ ParTee</div>
+        <p class="feature-body" data-en="Located inside the ParTee golf complex at 12 Nguyen Huu Tho, Nha Be. The Pod is fitted with a complete strength and conditioning setup, climate-controlled, app-unlocked, and rated 5.0 on Google. Members of ParTee, residents of the southern districts, and travellers passing through have all become regulars." data-vi="Nằm trong khu phức hợp golf ParTee tại số 12 Nguyễn Hữu Thọ, Nhà Bè. Pod được trang bị đầy đủ thiết bị tập luyện sức mạnh và thể lực, có điều hòa, mở khóa qua ứng dụng và đạt điểm 5.0 trên Google. Hội viên ParTee, cư dân các quận phía nam và khách du lịch đều đã trở thành khách quen.">Located inside the ParTee golf complex at 12 Nguyen Huu Tho, Nha Be. The Pod is fitted with a complete strength and conditioning setup, climate-controlled, app-unlocked, and rated 5.0 on Google. Members of ParTee, residents of the southern districts, and travellers passing through have all become regulars.</p>
+        <a href="https://thegympod.vn/" target="_blank" rel="noopener" class="feature-link"><span data-en="Book a session at thegympod.vn" data-vi="Đặt lịch tại thegympod.vn">Book a session at thegympod.vn</span> <span class="arrow">→</span></a>
+      </div>
+      <div class="stat-stack">
+        <div class="glass-pebble stat">
+          <div class="stat-value">5.0</div>
+          <div class="stat-label" data-en="Google rating" data-vi="Đánh giá Google">Google rating</div>
+        </div>
+        <div class="glass-pebble stat">
+          <div class="stat-value">~47%</div>
+          <div class="stat-label" data-en="Utilisation, organic only" data-vi="Tỉ lệ sử dụng, hoàn toàn tự nhiên">Utilisation, organic only</div>
+        </div>
+        <div class="glass-pebble stat">
+          <div class="stat-value">50k VND</div>
+          <div class="stat-label" data-en="Per hour from, with friends" data-vi="Từ mỗi giờ, khi đi cùng bạn bè">Per hour from, with friends</div>
+        </div>
+        <div class="glass-pebble stat">
+          <div class="stat-value">App</div>
+          <div class="stat-label" data-en="Book, pay, unlock" data-vi="Đặt, thanh toán, mở khóa">Book, pay, unlock</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="roadmap" id="roadmap">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="THE ROADMAP" data-vi="LỘ TRÌNH">THE ROADMAP</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="From one Pod to " data-vi="Từ một Pod đến ">From one Pod to </span><em data-en="a network." data-vi="một mạng lưới.">a network.</em>
+    </h2>
+    <p class="roadmap-intro reveal reveal-d2" data-en="Pod 2 is in planning as a 24/7 unit in a high-density residential district. The roadmap from there is deliberate. We grow as fast as the unit economics support, and not a Pod faster." data-vi="Pod 2 đang được lên kế hoạch như một đơn vị hoạt động 24/7 tại một khu dân cư mật độ cao. Lộ trình từ đó được xây dựng có chủ đích. Chúng tôi phát triển nhanh như mức kinh tế đơn vị cho phép, không nhanh hơn một Pod.">Pod 2 is in planning as a 24/7 unit in a high-density residential district. The roadmap from there is deliberate. We grow as fast as the unit economics support, and not a Pod faster.</p>
+
+    <div class="roadmap-grid">
+      <div class="glass glass-card roadmap-card reveal reveal-d1">
+        <div class="roadmap-year" data-en="2026, end of year" data-vi="Cuối năm 2026">2026, end of year</div>
+        <div class="roadmap-num">5<em>pods</em></div>
+        <div class="roadmap-label" data-en="Pod 1 live, Pod 2 in planning. The remaining three are slated for high-density residential and mixed-use sites across Ho Chi Minh City." data-vi="Pod 1 đã hoạt động, Pod 2 đang lên kế hoạch. Ba pod còn lại sẽ đặt tại các khu dân cư mật độ cao và phức hợp đa năng tại TP Hồ Chí Minh.">Pod 1 live, Pod 2 in planning. The remaining three are slated for high-density residential and mixed-use sites across Ho Chi Minh City.</div>
+      </div>
+      <div class="glass glass-card roadmap-card reveal reveal-d2">
+        <div class="roadmap-year" data-en="2027, end of year" data-vi="Cuối năm 2027">2027, end of year</div>
+        <div class="roadmap-num">10–20<em>pods</em></div>
+        <div class="roadmap-label" data-en="Network density across Ho Chi Minh City, with the first pods in Hanoi and Da Nang. The goal: a Pod within a fifteen-minute walk of every working professional in the city." data-vi="Mật độ mạng lưới phủ khắp TP Hồ Chí Minh, với những pod đầu tiên tại Hà Nội và Đà Nẵng. Mục tiêu: một Pod trong vòng mười lăm phút đi bộ của mỗi người đi làm trong thành phố.">Network density across Ho Chi Minh City, with the first pods in Hanoi and Da Nang. The goal: a Pod within a fifteen-minute walk of every working professional in the city.</div>
+      </div>
+      <div class="glass glass-card roadmap-card reveal reveal-d3">
+        <div class="roadmap-year" data-en="Beyond" data-vi="Xa hơn">Beyond</div>
+        <div class="roadmap-num">∞<em>and on</em></div>
+        <div class="roadmap-label" data-en="Franchise partnerships, hotel and condominium tie-ups, and corporate wellness deals. The Pod is a unit. The network is the product." data-vi="Hợp tác nhượng quyền, liên kết với khách sạn và chung cư, và các thỏa thuận wellness doanh nghiệp. Pod là đơn vị. Mạng lưới mới là sản phẩm.">Franchise partnerships, hotel and condominium tie-ups, and corporate wellness deals. The Pod is a unit. The network is the product.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="press" id="press">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="IN THE PRESS" data-vi="TRÊN BÁO CHÍ">IN THE PRESS</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="What " data-vi="Những gì ">What </span><em data-en="Vietnam" data-vi="Việt Nam">Vietnam</em><span data-en=" is saying." data-vi=" đang nói."> is saying.</span>
+    </h2>
+    <p class="press-intro reveal reveal-d2" data-en="Coverage from the launch in March 2026, across business, lifestyle, and fitness publications." data-vi="Bài viết từ thời điểm ra mắt tháng 3 năm 2026, trên các ấn phẩm kinh doanh, lối sống và fitness.">Coverage from the launch in March 2026, across business, lifestyle, and fitness publications.</p>
+
+    <div class="press-grid">
+      <a href="https://baodautu.vn/solaya-collective-mang-gym-pod-den-viet-nam-d538549.html" target="_blank" rel="noopener" class="glass glass-card press-card reveal reveal-d1">
+        <span class="press-source">Báo Đầu Tư</span>
+        <span class="press-headline" data-en="Solaya Collective brings The Gym Pod to Vietnam" data-vi="Solaya Collective mang Gym Pod đến Việt Nam">Solaya Collective brings The Gym Pod to Vietnam</span>
+        <span class="press-highlight" data-en="Vietnam's fitness market is on track for <em>USD 3.78 billion by 2030</em>, growing at 19% a year. Inside the launch event and the thinking behind the timing." data-vi="Thị trường fitness Việt Nam đang trên đà đạt <em>3,78 tỉ USD vào năm 2030</em>, tăng trưởng 19% mỗi năm. Bên trong lễ ra mắt và lý do chọn thời điểm này.">Vietnam's fitness market is on track for <em>USD 3.78 billion by 2030</em>, growing at 19% a year. Inside the launch event and the thinking behind the timing.</span>
+        <span class="press-meta">
+          <span data-en="Read article" data-vi="Đọc bài viết">Read article</span>
+          <span class="arrow">→</span>
+        </span>
+      </a>
+      <a href="https://cafebiz.vn/phong-tap-24-7-dat-lich-va-thanh-toan-tung-buoi-qua-app-mo-rong-sang-thi-truong-viet-nam-176260304164804346.chn" target="_blank" rel="noopener" class="glass glass-card press-card reveal reveal-d2">
+        <span class="press-source">CafeBiz</span>
+        <span class="press-headline" data-en="A 24/7 gym you book and pay for by the session, now in Vietnam" data-vi="Mô hình phòng tập 24/7, đặt lịch và thanh toán từng buổi qua app">A 24/7 gym you book and pay for by the session, now in Vietnam</span>
+        <span class="press-highlight" data-en="<em>300,000 users.</em> 100+ pods across four countries. How a Singapore concept built since 2018 finally chose Vietnam as its fourth market." data-vi="<em>300.000 người dùng.</em> Hơn 100 pod tại bốn quốc gia. Câu chuyện một concept từ Singapore xây dựng từ 2018 cuối cùng đã chọn Việt Nam là thị trường thứ tư."><em>300,000 users.</em> 100+ pods across four countries. How a Singapore concept built since 2018 finally chose Vietnam as its fourth market.</span>
+        <span class="press-meta">
+          <span data-en="Read article" data-vi="Đọc bài viết">Read article</span>
+          <span class="arrow">→</span>
+        </span>
+      </a>
+      <a href="https://nhipcaudautu.vn/phong-cach-song/the-gym-pod-tai-dinh-nghia-mo-hinh-gym-truyen-thong-3364589/" target="_blank" rel="noopener" class="glass glass-card press-card reveal reveal-d3">
+        <span class="press-source">Nhịp Cầu Đầu Tư</span>
+        <span class="press-headline" data-en="The Gym Pod redefines the traditional gym model" data-vi="The Gym Pod tái định nghĩa mô hình gym truyền thống">The Gym Pod redefines the traditional gym model</span>
+        <span class="press-highlight" data-en="<em>No sales floor. No annual contracts.</em> Why a generation of urban professionals is walking away from traditional gym memberships, and what they're walking toward instead." data-vi="<em>Không sàn bán hàng. Không hợp đồng năm.</em> Lý do một thế hệ dân văn phòng đô thị đang rời bỏ thẻ gym truyền thống, và họ đang chuyển sang điều gì."><em>No sales floor. No annual contracts.</em> Why a generation of urban professionals is walking away from traditional gym memberships, and what they're walking toward instead.</span>
+        <span class="press-meta">
+          <span data-en="Read article" data-vi="Đọc bài viết">Read article</span>
+          <span class="arrow">→</span>
+        </span>
+      </a>
+      <a href="https://vneconomy.vn/xu-huong-fitness-rieng-tu-ngay-cang-duoc-ua-chuong.htm" target="_blank" rel="noopener" class="glass glass-card press-card reveal reveal-d4">
+        <span class="press-source">VnEconomy</span>
+        <span class="press-headline" data-en="Private fitness is the trend Vietnam is embracing" data-vi="Xu hướng fitness riêng tư ngày càng được ưa chuộng">Private fitness is the trend Vietnam is embracing</span>
+        <span class="press-highlight" data-en="The fitness shift Vietnam quietly adopted after 2020. <em>Privacy, flexibility, and tech</em> are reshaping where and how people train, with the data to back it up." data-vi="Sự dịch chuyển trong fitness mà Việt Nam âm thầm áp dụng sau năm 2020. <em>Sự riêng tư, linh hoạt và công nghệ</em> đang định hình lại nơi và cách mọi người tập luyện, với số liệu chứng minh.">The fitness shift Vietnam quietly adopted after 2020. <em>Privacy, flexibility, and tech</em> are reshaping where and how people train, with the data to back it up.</span>
+        <span class="press-meta">
+          <span data-en="Read article" data-vi="Đọc bài viết">Read article</span>
+          <span class="arrow">→</span>
+        </span>
+      </a>
+      <a href="https://baotintuc.vn/doanh-nghiep-san-pham-dich-vu/mo-hinh-gym-tra-tien-theo-luot-vao-viet-nam-20260304165348057.htm" target="_blank" rel="noopener" class="glass glass-card press-card reveal reveal-d1">
+        <span class="press-source">Báo Tin Tức</span>
+        <span class="press-headline" data-en="Pay-per-session gym model arrives in Vietnam" data-vi="Mô hình gym trả tiền theo lượt vào Việt Nam">Pay-per-session gym model arrives in Vietnam</span>
+        <span class="press-highlight" data-en="The full expansion plan, on the record. <em>Five pods by end of 2026, then ten to twenty,</em> with site selection criteria and operational details broken down city by city." data-vi="Toàn bộ kế hoạch mở rộng, được công bố chính thức. <em>Năm pod vào cuối năm 2026, sau đó từ mười đến hai mươi pod,</em> với tiêu chí chọn địa điểm và chi tiết vận hành phân tích theo từng thành phố.">The full expansion plan, on the record. <em>Five pods by end of 2026, then ten to twenty,</em> with site selection criteria and operational details broken down city by city.</span>
+        <span class="press-meta">
+          <span data-en="Read article" data-vi="Đọc bài viết">Read article</span>
+          <span class="arrow">→</span>
+        </span>
+      </a>
+      <a href="https://www.lofficielvietnam.com//beauty/the-gym-pod-phong-tap-gym-danh-cho-team-huong-noi" target="_blank" rel="noopener" class="glass glass-card press-card reveal reveal-d2">
+        <span class="press-source">L'Officiel Vietnam</span>
+        <span class="press-headline" data-en="The Gym Pod, a gym for the introverted" data-vi="The Gym Pod, phòng tập gym dành cho team hướng nội">The Gym Pod, a gym for the introverted</span>
+        <span class="press-highlight" data-en="A lifestyle take on the rise of the <em>solo workout.</em> What it feels like to train with no one watching, no music you didn't choose, and no membership card to forget." data-vi="Góc nhìn lifestyle về sự lên ngôi của <em>buổi tập một mình.</em> Cảm giác tập luyện khi không ai theo dõi, không nhạc bạn chưa chọn, và không thẻ thành viên để quên.">A lifestyle take on the rise of the <em>solo workout.</em> What it feels like to train with no one watching, no music you didn't choose, and no membership card to forget.</span>
+        <span class="press-meta">
+          <span data-en="Read article" data-vi="Đọc bài viết">Read article</span>
+          <span class="arrow">→</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="FROM OUR USERS" data-vi="TỪ NGƯỜI DÙNG">FROM OUR USERS</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="What people " data-vi="Những gì mọi người ">What people </span><em data-en="are saying." data-vi="đang nói.">are saying.</em>
+    </h2>
+
+    <div class="reviews-rating-row reveal reveal-d2">
+      <span class="reviews-stars">
+        5.0
+        <span class="reviews-stars-svg" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+      </span>
+      <span class="reviews-count" data-en="12 Google reviews · Pod 1 @ ParTee" data-vi="12 đánh giá Google · Pod 1 @ ParTee">12 Google reviews · Pod 1 @ ParTee</span>
+      <a href="https://www.google.com/maps/place/The+Gym+Pod+@+ParTee/@10.7270000,106.7050000,17z" target="_blank" rel="noopener" class="reviews-google-badge">
+        <span data-en="See all on Google" data-vi="Xem tất cả trên Google">See all on Google</span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+
+    <p class="reviews-intro reveal reveal-d2" data-en="Six weeks into operations, every review is five stars. Here is what early users are saying about Pod 1 @ ParTee, in their own words." data-vi="Sáu tuần sau khi vận hành, mọi đánh giá đều năm sao. Đây là những gì người dùng đầu tiên nói về Pod 1 @ ParTee, bằng chính lời của họ.">Six weeks into operations, every review is five stars. Here is what early users are saying about Pod 1 @ ParTee, in their own words.</p>
+
+    <div class="reviews-grid">
+      <!-- Review 1 · Matthew Truong -->
+      <div class="glass glass-card review-card reveal reveal-d1">
+        <span class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <p class="review-text" data-en="Comfortable and clean. <em>I like this business model.</em>" data-vi="Thoải mái và sạch sẽ. <em>Tôi thích mô hình kinh doanh này.</em>">Comfortable and clean. <em>I like this business model.</em></p>
+        <div class="review-meta">
+          <div class="review-avatar">MT</div>
+          <div class="review-author">
+            <span class="review-name">Matthew Truong</span>
+            <span class="review-date" data-en="Local Guide · Recent" data-vi="Local Guide · Gần đây">Local Guide · Recent</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 · Lil Penguin Blue -->
+      <div class="glass glass-card review-card reveal reveal-d2">
+        <span class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <p class="review-text" data-en="<em>Super convenient and clean.</em> Easy to book, equipment is well maintained, and it's great having a private space to work out without the usual gym crowd. Perfect for quick focused workouts." data-vi="<em>Cực kỳ tiện lợi và sạch sẽ.</em> Đặt lịch dễ, thiết bị bảo trì tốt, và thật tuyệt khi có không gian riêng để tập mà không bị đám đông gym thông thường làm phiền. Hoàn hảo cho buổi tập nhanh và tập trung."><em>Super convenient and clean.</em> Easy to book, equipment is well maintained, and it's great having a private space to work out without the usual gym crowd. Perfect for quick focused workouts.</p>
+        <div class="review-meta">
+          <div class="review-avatar h2">LP</div>
+          <div class="review-author">
+            <span class="review-name">Lil Penguin Blue</span>
+            <span class="review-date" data-en="2 months ago" data-vi="2 tháng trước">2 months ago</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 · Hoang Huy Nguyen (translated) -->
+      <div class="glass glass-card review-card reveal reveal-d3">
+        <span class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <p class="review-text" data-en="The gym is <em>high-quality and incredibly private!</em>" data-vi="Phòng gym <em>chất lượng cao và cực kỳ riêng tư!</em>">The gym is <em>high-quality and incredibly private!</em></p>
+        <div class="review-meta">
+          <div class="review-avatar h3">HN</div>
+          <div class="review-author">
+            <span class="review-name">Hoang Huy Nguyen</span>
+            <span class="review-date" data-en="1 month ago" data-vi="1 tháng trước">1 month ago</span>
+            <span class="review-translated" data-en="Translated from Vietnamese" data-vi="Dịch từ tiếng Việt">Translated from Vietnamese</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 4 · Thuan Pham (translated from Vietnamese) -->
+      <div class="glass glass-card review-card reveal reveal-d1">
+        <span class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <p class="review-text" data-en="A <em>private, undisturbed gym</em> with top-quality equipment and always clean." data-vi="Một <em>phòng gym riêng tư, không bị làm phiền</em> với thiết bị chất lượng cao và luôn sạch sẽ.">A <em>private, undisturbed gym</em> with top-quality equipment and always clean.</p>
+        <div class="review-meta">
+          <div class="review-avatar h4">TP</div>
+          <div class="review-author">
+            <span class="review-name">Thuan Pham</span>
+            <span class="review-date" data-en="3 weeks ago" data-vi="3 tuần trước">3 weeks ago</span>
+            <span class="review-translated" data-en="Translated from Vietnamese" data-vi="Dịch từ tiếng Việt">Translated from Vietnamese</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 5 · Trí Đỗ Nguyễn Minh (translated) -->
+      <div class="glass glass-card review-card reveal reveal-d2">
+        <span class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <p class="review-text" data-en="Private room. <em>Perfect for a date.</em> I'll come back and bring my partner too ❤" data-vi="Phòng riêng. <em>Hoàn hảo cho một buổi hẹn hò.</em> Tôi sẽ quay lại và dẫn người yêu đi cùng ❤">Private room. <em>Perfect for a date.</em> I'll come back and bring my partner too ❤</p>
+        <div class="review-meta">
+          <div class="review-avatar h5">TĐ</div>
+          <div class="review-author">
+            <span class="review-name">Trí Đỗ Nguyễn Minh</span>
+            <span class="review-date" data-en="1 month ago" data-vi="1 tháng trước">1 month ago</span>
+            <span class="review-translated" data-en="Translated from Vietnamese" data-vi="Dịch từ tiếng Việt">Translated from Vietnamese</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 6 · Kim Nguyen Ho (translated) -->
+      <div class="glass glass-card review-card reveal reveal-d3">
+        <span class="review-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </span>
+        <p class="review-text" data-en="Plenty of machines and exercise equipment to work with. Drop by and experience it for yourself to understand <em>why we choose private gym rooms.</em>" data-vi="Có khá nhiều máy và thiết bị tập luyện sẵn có. Ghé qua và trải nghiệm để hiểu <em>tại sao chúng tôi chọn phòng gym riêng tư.</em>">Plenty of machines and exercise equipment to work with. Drop by and experience it for yourself to understand <em>why we choose private gym rooms.</em></p>
+        <div class="review-meta">
+          <div class="review-avatar h6">KN</div>
+          <div class="review-author">
+            <span class="review-name">Kim Nguyen Ho</span>
+            <span class="review-date" data-en="1 month ago" data-vi="1 tháng trước">1 month ago</span>
+            <span class="review-translated" data-en="Translated from Vietnamese" data-vi="Dịch từ tiếng Việt">Translated from Vietnamese</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="cta">
+  <div class="container">
+    <div class="eyebrow reveal" data-en="VISIT THE GYM POD" data-vi="GHÉ THĂM THE GYM POD">VISIT THE GYM POD</div>
+    <h2 class="reveal reveal-d1">
+      <span data-en="Just " data-vi="Chỉ cần ">Just </span><em data-en="get started." data-vi="bắt đầu.">get started.</em>
+    </h2>
+    <p class="cta-sub reveal reveal-d2" data-en="The fastest way to understand The Gym Pod is to book a session and walk in. New users get up to 50% off their first booking. Download the app, choose a Pod, and train." data-vi="Cách nhanh nhất để hiểu The Gym Pod là đặt một buổi tập và bước vào. Người mới được giảm đến 50% cho lần đặt đầu tiên. Tải ứng dụng, chọn Pod, và tập luyện.">The fastest way to understand The Gym Pod is to book a session and walk in. New users get up to 50% off their first booking. Download the app, choose a Pod, and train.</p>
+
+    <div class="glass cta-card reveal reveal-d3">
+      <div class="cta-card-inner">
+        <div class="cta-prompt" data-en="Book your first session." data-vi="Đặt buổi tập đầu tiên.">Book your first session.</div>
+        <a href="https://thegympod.vn/" target="_blank" rel="noopener" class="btn-primary"><span data-en="Visit thegympod.vn" data-vi="Truy cập thegympod.vn">Visit thegympod.vn</span> <span class="arrow">→</span></a>
+        <div class="cta-meta">
+          <span data-en="Or find Pod 1 in person at " data-vi="Hoặc tìm đến Pod 1 trực tiếp tại ">Or find Pod 1 in person at </span>
+          <a href="https://maps.google.com/?q=12+Nguyen+Huu+Tho+Nha+Be+Ho+Chi+Minh" target="_blank" rel="noopener">12 Nguyen Huu Tho, Nha Be, HCMC</a>
+        </div>
+        <div class="cta-locations" data-en="OPEN TODAY · CLOSES 10:30 PM" data-vi="MỞ CỬA HÔM NAY · ĐÓNG 22:30">OPEN TODAY · CLOSES 10:30 PM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-h"><img src="data:image/png;base64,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" alt="Solaya Collective" class="footer-logo-img" /></div>
+      <p class="footer-tag" data-en="A wellness venture collective transforming how Vietnam moves, recovers, and lives. Built on collaboration, run by founders, here for the long game." data-vi="Một tập thể khởi nghiệp wellness đang thay đổi cách Việt Nam vận động, phục hồi và sinh hoạt. Xây dựng trên sự hợp tác, vận hành bởi các nhà sáng lập, ở đây cho cuộc chơi dài hạn.">A wellness venture collective transforming how Vietnam moves, recovers, and lives. Built on collaboration, run by founders, here for the long game.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title" data-en="Ventures" data-vi="Dự án">Ventures</div>
+      <ul>
+        <li><a href="https://thegympod.vn/" target="_blank" rel="noopener">The Gym Pod Vietnam</a></li>
+        <li><a href="index.html#contact" data-en="More on the way" data-vi="Còn nhiều dự án sắp tới">More on the way</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title" data-en="Contact" data-vi="Liên hệ">Contact</div>
+      <ul>
+        <li><a href="mailto:thesolayaco@gmail.com">thesolayaco@gmail.com</a></li>
+        <li><a href="index.html" data-en="Back to Solaya" data-vi="Về Solaya">Back to Solaya</a></li>
+        <li><a href="index.html#contact" data-en="Book a call" data-vi="Đặt lịch">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Solaya Collective Pte. Ltd.</span>
+    <span data-en="Singapore · Ho Chi Minh City" data-vi="Singapore · TP Hồ Chí Minh">Singapore · Ho Chi Minh City</span>
+  </div>
+</footer>
+
+<script>
+  // ===== Mouse-tracked light glint on glass cards =====
+  document.querySelectorAll('.glass-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width) * 100;
+      const y = ((e.clientY - rect.top) / rect.height) * 100;
+      card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.22) 40%, rgba(255,255,255,0.36) 100%)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.background = '';
+    });
+  });
+
+  // ===== Scroll reveal =====
+  const revealEls = document.querySelectorAll('section:not(.hero) .reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => io.observe(el));
+
+  // ===== Nav scroll state =====
+  const navWrap = document.getElementById('navWrap');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) navWrap.classList.add('scrolled');
+    else navWrap.classList.remove('scrolled');
+  });
+
+  // ===== Mobile menu =====
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (navToggle) {
+    navToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+  }
+
+  // ===== EN / VI language toggle =====
+  const langToggle = document.getElementById('langToggle');
+  const langEnEl = document.getElementById('langEn');
+  const langViEl = document.getElementById('langVi');
+  let currentLang = 'en';
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.documentElement.setAttribute('lang', lang === 'en' ? 'en' : 'vi');
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const value = el.getAttribute(`data-${lang}`);
+      if (value !== null) el.innerHTML = value;
+    });
+    if (lang === 'en') {
+      langEnEl.classList.add('active'); langViEl.classList.remove('active');
+    } else {
+      langViEl.classList.add('active'); langEnEl.classList.remove('active');
+    }
+  }
+
+  langToggle.addEventListener('click', () => {
+    setLang(currentLang === 'en' ? 'vi' : 'en');
+  });
+</script>
+
+</body>
+</html>
